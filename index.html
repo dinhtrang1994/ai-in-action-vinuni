@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI in Action 2027 (VinUni & Vingroup) — Learning Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center font-extrabold text-white text-lg">AI</div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight">AI in Action 2027 — VinUni & Vingroup</h1>
+          <p class="text-xs text-slate-400">Không gian thực hành AI Ứng dụng 12 tuần (Chuẩn năng lực SFIA L3–L5) — Đinh Nguyễn Huyền Trang</p>
+        </div>
+      </div>
+      <a href="https://github.com/dinhtrang1994/ai-in-action-vinuni" target="_blank" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">Xem mã nguồn GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 space-y-8">
+    <!-- KPIs -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs text-slate-400 uppercase">Lộ trình thực chiến</p>
+        <p class="text-3xl font-extrabold text-violet-400 mt-2">12 Tuần</p>
+        <p class="text-xs text-slate-400 mt-1">Vingroup × Đại học VinUni</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs text-slate-400 uppercase">Chuẩn năng lực mục tiêu</p>
+        <p class="text-3xl font-extrabold text-cyan-400 mt-2">SFIA L4–L5</p>
+        <p class="text-xs text-slate-400 mt-1">AI Engineering, Data & Product</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs text-slate-400 uppercase">Hệ sinh thái AI Skills</p>
+        <p class="text-3xl font-extrabold text-emerald-400 mt-2">15+</p>
+        <p class="text-xs text-slate-400 mt-1">RAG, Agent, Evals, Fine-tuning, CV, MLOps</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <p class="text-xs text-slate-400 uppercase">Định hướng ứng dụng</p>
+        <p class="text-3xl font-extrabold text-amber-400 mt-2">AI × SCM</p>
+        <p class="text-xs text-slate-400 mt-1">Ứng dụng AI vào Logistics & Chuỗi cung ứng</p>
+      </div>
+    </section>
+
+    <!-- Radar + Roadmap -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h2 class="text-base font-bold">Bản đồ năng lực AI Thực chiến (Skill Radar)</h2>
+        <p class="text-xs text-slate-400 mb-4">6 trụ cột kỹ thuật trọng tâm trong workspace `AI_In_Action_2027`</p>
+        <div class="h-72"><canvas id="radarChart"></canvas></div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+        <h2 class="text-base font-bold">Lộ trình 4 giai đoạn thực hành</h2>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="flex justify-between text-xs font-bold text-violet-400"><span>Giai đoạn 1 (Tuần 1–3)</span><span>Foundation</span></div>
+          <p class="text-xs text-slate-300 mt-1">Python AI Stack, Data Pipeline, Vector DB & Quy trình GitHub Team Workflow.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="flex justify-between text-xs font-bold text-cyan-400"><span>Giai đoạn 2 (Tuần 4–6)</span><span>RAG & Agents</span></div>
+          <p class="text-xs text-slate-300 mt-1">Xây dựng hệ thống RAG, AI Agent gọi công cụ (Tool-calling) & chấm Benchmark Evals.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="flex justify-between text-xs font-bold text-emerald-400"><span>Giai đoạn 3 (Tuần 7–9)</span><span>Fine-tuning & Multimodal</span></div>
+          <p class="text-xs text-slate-300 mt-1">LLM Fine-tuning trên Colab GPU, Computer Vision Annotation QC & Rapid UI (Streamlit/Gradio).</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="flex justify-between text-xs font-bold text-amber-400"><span>Giai đoạn 4 (Tuần 10–12)</span><span>Capstone & Ethics</span></div>
+          <p class="text-xs text-slate-300 mt-1">Sản phẩm AI hoàn chỉnh (PRD, Ethics, Triển khai server) & Bảo vệ đồ án Capstone.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+    © 2026 Đinh Nguyễn Huyền Trang — AI in Action 2027 Portfolio
+  </footer>
+
+  <script>
+    new Chart(document.getElementById('radarChart'), {
+      type: 'radar',
+      data: {
+        labels: ['RAG & Vector DB', 'AI Agents & Evals', 'LLM Fine-tuning', 'Data & MLOps', 'Computer Vision', 'AI Product & Ethics'],
+        datasets: [{
+          label: 'Mức độ trọng tâm (%)',
+          data: [95, 92, 82, 90, 78, 88],
+          backgroundColor: 'rgba(139, 92, 246, 0.25)',
+          borderColor: '#8b5cf6',
+          pointBackgroundColor: '#06b6d4',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            min: 0, max: 100,
+            ticks: { display: false },
+            grid: { color: '#1e293b' },
+            angleLines: { color: '#1e293b' },
+            pointLabels: { color: '#cbd5e1', font: { size: 11 } }
+          }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+  </script>
+</body>
+</html>
