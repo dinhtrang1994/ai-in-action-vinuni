@@ -1,0 +1,19 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# Secrets (keep .env.example)
+.env
+!.env.example
+
+# Large archives & binaries
+*.zip
+*.exe
+
+# OS & Office temp
+.DS_Store
+Thumbs.db
+~$*
